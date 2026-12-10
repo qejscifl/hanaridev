@@ -32,7 +32,7 @@
 <body>
 <main>
   <h1>Delete your <span class="app-name">Hanari</span> account</h1>
-  <p class="muted">For <span class="app-name">Hanari</span> by <span id="developer">the developer</span>. You can delete your account here without opening or reinstalling the app. You can also do it inside the app: <strong>Profile &rarr; Account &rarr; Delete account</strong>.</p>
+  <p class="muted">For <span class="app-name">Hanari</span> by <span id="developer">Myroslav Honcharov (HanariDev)</span>. You can delete your account here without opening or reinstalling the app. You can also do it inside the app: <strong>Profile &rarr; Account &rarr; Delete account</strong>.</p>
 
   <div class="card">
     <h2 style="margin-top:0">First: cancel your subscription</h2>
@@ -42,13 +42,13 @@
   <div class="card" id="what">
     <h2 style="margin-top:0">What is deleted</h2>
     <ul>
-      <li>Your login (email, or the link to Google/Apple sign-in)</li>
+      <li>Your login (your email and password)</li>
       <li>Your profile, display name and chosen companion</li>
       <li>Lessons, XP, streaks, vocabulary, review schedule and achievements</li>
       <li>Your weekly league entries and saved settings</li>
       <li>Your subscription record, usage records, AI permission and any reports you sent</li>
     </ul>
-    <p class="muted"><strong>What may remain briefly:</strong> backup copies for up to 30 days, and a deletion record without your email for 30 days. Short lines your companion has said are kept as audio for up to 30 days, not linked to you. We never store recordings of your voice. Deletion is permanent and cannot be undone.</p>
+    <p class="muted"><strong>What may remain briefly:</strong> backup copies for about 30 days, and a deletion record without your email for 30 days. Pre-written sentences your companion has said are kept as audio for about 30 days, not linked to you. We never store recordings of your voice. Deletion is permanent and cannot be undone.</p>
   </div>
 
   <div class="card">
@@ -65,8 +65,6 @@
       <input id="password" type="password" autocomplete="current-password" required>
       <button type="submit" id="login-btn">Log in</button>
     </form>
-    <button class="secondary" id="google" type="button">Continue with Google</button>
-    <button class="secondary" id="apple" type="button">Continue with Apple</button>
     <div id="login-msg" class="msg err" hidden></div>
     <p class="muted">Forgot your password? Open the app and choose &ldquo;Forgot password?&rdquo; on the log-in screen, then come back.</p>
   </div>
@@ -87,7 +85,7 @@
   </div>
 
   <h2>Need help?</h2>
-  <p class="muted">If you cannot log in, contact <a id="support" href="#">support</a> from the email address on the account and we will help you delete it.</p>
+  <p class="muted">If you cannot log in, email <a id="support" href="mailto:support@hanaridev.com">support@hanaridev.com</a> from the address on the account and we will help you delete it.</p>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -100,7 +98,6 @@
   const $ = (id) => document.getElementById(id);
   const show = (id, on) => { $(id).hidden = !on; };
   const say = (id, text, kind) => { const e = $(id); e.textContent = text; e.className = 'msg ' + (kind || 'err'); e.hidden = !text; };
-  if (cfg.developer) $('developer').textContent = cfg.developer;
   if (cfg.supportEmail) $('support').href = 'mailto:' + cfg.supportEmail;
 
   if (!cfg.supabaseUrl || !cfg.supabaseKey || cfg.supabaseUrl.includes('YOUR-PROJECT') || cfg.supabaseKey.startsWith('YOUR_')) {
@@ -129,10 +126,6 @@
     btn.disabled = false;
     if (error) say('login-msg', 'The email or password is not correct, or the email is not confirmed yet.');
   });
-  for (const p of ['google', 'apple']) {
-    if (!(cfg.social || []).includes(p)) { $(p).hidden = true; continue; }
-    $(p).addEventListener('click', () => sb.auth.signInWithOAuth({ provider: p, options: { redirectTo: location.href.split('#')[0] } }));
-  }
   $('logout-btn').addEventListener('click', () => sb.auth.signOut());
   $('confirm').addEventListener('input', () => { $('delete-btn').disabled = $('confirm').value.trim().toUpperCase() !== 'DELETE'; });
 
